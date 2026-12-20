@@ -1,0 +1,17 @@
+# Note Fusion MCP server. Built and started on the server by the Jenkins job:
+#   docker build -t note-fusion-mcp:latest . && docker compose -p note-fusion-mcp up -d
+services:
+  note-fusion-mcp:
+    image: note-fusion-mcp:latest
+    pull_policy: never
+    container_name: note-fusion-mcp
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://note-fusion:8000          # backend container, same Docker network
+      PUBLIC_BASE_URL: https://note-fusion.forgebase.duckdns.org
+    # No published port: nginx reaches it over oci-vm-internal-net.
+    networks:
+      - oci-vm-internal-net
+networks:
+  oci-vm-internal-net:
+    external: true
